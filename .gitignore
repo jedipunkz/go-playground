@@ -1,3 +1,5 @@
 cover.out
 *.test
 bench.txt
+llm-metrics/full.onnx
+llm-metrics/model/
