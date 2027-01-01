@@ -1,0 +1,314 @@
+[
+  {
+    "id": "db-pool",
+    "reference": {
+      "text": "決済 API の DB コネクションプールが枯渇し、エラー率が 12% まで上昇した。プールの上限を増やして復旧した。",
+      "gold": {
+        "target": [["決済"]],
+        "cause": [["プール", "接続"], ["枯渇", "使い切"]],
+        "scope": null,
+        "value": 12,
+        "unit": "percent",
+        "action": [["上限"], ["増", "引き上げ"]],
+        "recovered": true
+      }
+    },
+    "paraphrase": {
+      "text": "DB への接続を使い切ったため、決済 API の 12% のリクエストが失敗した。接続数の上限を引き上げ、障害は解消済み。",
+      "gold": {
+        "target": [["決済"]],
+        "cause": [["プール", "接続"], ["枯渇", "使い切"]],
+        "scope": null,
+        "value": 12,
+        "unit": "percent",
+        "action": [["上限"], ["増", "引き上げ"]],
+        "recovered": true
+      }
+    },
+    "wrong": {
+      "text": "決済 API の DB コネクションプールが枯渇し、エラー率が 12% まで上昇した。プールの上限を増やしたが復旧していない。",
+      "gold": {
+        "target": [["決済"]],
+        "cause": [["プール", "接続"], ["枯渇", "使い切"]],
+        "scope": null,
+        "value": 12,
+        "unit": "percent",
+        "action": [["上限"], ["増", "引き上げ"]],
+        "recovered": false
+      }
+    },
+    "missing": {
+      "text": "決済 API の DB コネクションプールが枯渇し、エラー率が上昇した。プールの上限を増やして復旧した。",
+      "dropped": "value",
+      "gold": {
+        "target": [["決済"]],
+        "cause": [["プール", "接続"], ["枯渇", "使い切"]],
+        "scope": null,
+        "value": null,
+        "unit": null,
+        "action": [["上限"], ["増", "引き上げ"]],
+        "recovered": true
+      }
+    }
+  },
+  {
+    "id": "cert",
+    "reference": {
+      "text": "ロードバランサの TLS 証明書が期限切れになり、全ユーザーがログインできなくなった。証明書を更新して復旧した。",
+      "gold": {
+        "target": [["ロードバランサ", "ログイン"]],
+        "cause": [["証明書"], ["期限"]],
+        "scope": "all",
+        "value": null,
+        "unit": null,
+        "action": [["証明書"], ["更新", "新しい", "入れ"]],
+        "recovered": true
+      }
+    },
+    "paraphrase": {
+      "text": "証明書の有効期限が過ぎ、ログインが全面的に不能となった。ロードバランサに新しい証明書を入れて直した。",
+      "gold": {
+        "target": [["ロードバランサ", "ログイン"]],
+        "cause": [["証明書"], ["期限"]],
+        "scope": "all",
+        "value": null,
+        "unit": null,
+        "action": [["証明書"], ["更新", "新しい", "入れ"]],
+        "recovered": true
+      }
+    },
+    "wrong": {
+      "text": "ロードバランサの TLS 証明書が期限切れになり、一部ユーザーがログインできなくなった。証明書を更新して復旧した。",
+      "gold": {
+        "target": [["ロードバランサ", "ログイン"]],
+        "cause": [["証明書"], ["期限"]],
+        "scope": "partial",
+        "value": null,
+        "unit": null,
+        "action": [["証明書"], ["更新", "新しい", "入れ"]],
+        "recovered": true
+      }
+    },
+    "missing": {
+      "text": "ロードバランサの TLS 証明書が期限切れになり、全ユーザーがログインできなくなった。現在は復旧している。",
+      "dropped": "action",
+      "gold": {
+        "target": [["ロードバランサ", "ログイン"]],
+        "cause": [["証明書"], ["期限"]],
+        "scope": "all",
+        "value": null,
+        "unit": null,
+        "action": null,
+        "recovered": true
+      }
+    }
+  },
+  {
+    "id": "deploy",
+    "reference": {
+      "text": "14 時のデプロイで検索 API のメモリ使用量が増え、Pod が OOMKilled になった。前のバージョンに戻して復旧した。",
+      "gold": {
+        "target": [["検索"]],
+        "cause": [["デプロイ", "リリース"]],
+        "scope": null,
+        "value": null,
+        "unit": null,
+        "action": [["戻", "ロールバック"]],
+        "recovered": true
+      }
+    },
+    "paraphrase": {
+      "text": "検索 API の Pod がメモリ不足で落ちた。原因は 14 時のリリースで、ロールバックにより解消した。",
+      "gold": {
+        "target": [["検索"]],
+        "cause": [["デプロイ", "リリース"]],
+        "scope": null,
+        "value": null,
+        "unit": null,
+        "action": [["戻", "ロールバック"]],
+        "recovered": true
+      }
+    },
+    "wrong": {
+      "text": "14 時のデプロイで認証 API のメモリ使用量が増え、Pod が OOMKilled になった。前のバージョンに戻して復旧した。",
+      "gold": {
+        "target": [["認証"]],
+        "cause": [["デプロイ", "リリース"]],
+        "scope": null,
+        "value": null,
+        "unit": null,
+        "action": [["戻", "ロールバック"]],
+        "recovered": true
+      }
+    },
+    "missing": {
+      "text": "14 時のデプロイで検索 API のメモリ使用量が増え、Pod が OOMKilled になった。前のバージョンに戻した。",
+      "dropped": "recovered",
+      "gold": {
+        "target": [["検索"]],
+        "cause": [["デプロイ", "リリース"]],
+        "scope": null,
+        "value": null,
+        "unit": null,
+        "action": [["戻", "ロールバック"]],
+        "recovered": null
+      }
+    }
+  },
+  {
+    "id": "queue",
+    "reference": {
+      "text": "通知ワーカーの停止によりキューに 50000 件のメッセージが溜まった。ワーカーを再起動し、メッセージの欠損はなかった。",
+      "gold": {
+        "target": [["通知"]],
+        "cause": [["ワーカー"], ["停止", "止ま"]],
+        "scope": null,
+        "value": 50000,
+        "unit": "count",
+        "action": [["再起動"]],
+        "recovered": null
+      }
+    },
+    "paraphrase": {
+      "text": "通知を処理するワーカーが止まり、未処理が 50000 件に達した。再起動で処理を再開し、失われたメッセージは無い。",
+      "gold": {
+        "target": [["通知"]],
+        "cause": [["ワーカー"], ["停止", "止ま"]],
+        "scope": null,
+        "value": 50000,
+        "unit": "count",
+        "action": [["再起動"]],
+        "recovered": true
+      }
+    },
+    "wrong": {
+      "text": "通知ワーカーの停止によりキューに 5000 件のメッセージが溜まった。ワーカーを再起動し、メッセージの欠損はなかった。",
+      "gold": {
+        "target": [["通知"]],
+        "cause": [["ワーカー"], ["停止", "止ま"]],
+        "scope": null,
+        "value": 5000,
+        "unit": "count",
+        "action": [["再起動"]],
+        "recovered": null
+      }
+    },
+    "missing": {
+      "text": "通知キューに 50000 件のメッセージが溜まった。ワーカーを再起動し、メッセージの欠損はなかった。",
+      "dropped": "cause",
+      "gold": {
+        "target": [["通知"]],
+        "cause": null,
+        "scope": null,
+        "value": 50000,
+        "unit": "count",
+        "action": [["再起動"]],
+        "recovered": null
+      }
+    }
+  },
+  {
+    "id": "dns",
+    "reference": {
+      "text": "DNS の設定ミスで画像配信が 30 分間停止した。設定を元に戻して復旧した。",
+      "gold": {
+        "target": [["画像"]],
+        "cause": [["DNS"], ["設定", "レコード"]],
+        "scope": null,
+        "value": 30,
+        "unit": "minute",
+        "action": [["設定", "変更"], ["戻", "取り消"]],
+        "recovered": true
+      }
+    },
+    "paraphrase": {
+      "text": "画像が 30 分のあいだ配信されなかった。DNS レコードの誤りが原因で、変更を取り消して直した。",
+      "gold": {
+        "target": [["画像"]],
+        "cause": [["DNS"], ["設定", "レコード"]],
+        "scope": null,
+        "value": 30,
+        "unit": "minute",
+        "action": [["設定", "変更"], ["戻", "取り消"]],
+        "recovered": true
+      }
+    },
+    "wrong": {
+      "text": "画像配信の設定ミスで DNS が 30 分間停止した。設定を元に戻して復旧した。",
+      "gold": {
+        "target": [["DNS"]],
+        "cause": [["画像"], ["設定"]],
+        "scope": null,
+        "value": 30,
+        "unit": "minute",
+        "action": [["設定", "変更"], ["戻", "取り消"]],
+        "recovered": true
+      }
+    },
+    "missing": {
+      "text": "DNS の設定ミスで画像配信が停止した。設定を元に戻して復旧した。",
+      "dropped": "value",
+      "gold": {
+        "target": [["画像"]],
+        "cause": [["DNS"], ["設定", "レコード"]],
+        "scope": null,
+        "value": null,
+        "unit": null,
+        "action": [["設定", "変更"], ["戻", "取り消"]],
+        "recovered": true
+      }
+    }
+  },
+  {
+    "id": "disk",
+    "reference": {
+      "text": "ログの急増でディスクが満杯になり、注文 DB への書き込みが失敗した。古いログを削除して復旧した。",
+      "gold": {
+        "target": [["注文"]],
+        "cause": [["ログ"], ["急増", "増え"]],
+        "scope": null,
+        "value": null,
+        "unit": null,
+        "action": [["ログ"], ["削除", "消"]],
+        "recovered": true
+      }
+    },
+    "paraphrase": {
+      "text": "注文 DB に書き込めない状態が発生した。急激に増えたログがディスクを埋めたためで、不要なログを消して解消した。",
+      "gold": {
+        "target": [["注文"]],
+        "cause": [["ログ"], ["急増", "増え"]],
+        "scope": null,
+        "value": null,
+        "unit": null,
+        "action": [["ログ"], ["削除", "消"]],
+        "recovered": true
+      }
+    },
+    "wrong": {
+      "text": "ログの急増でディスクが満杯になり、注文 DB への書き込みが失敗した。古い注文を削除して復旧した。",
+      "gold": {
+        "target": [["注文"]],
+        "cause": [["ログ"], ["急増", "増え"]],
+        "scope": null,
+        "value": null,
+        "unit": null,
+        "action": [["注文"], ["削除", "消"]],
+        "recovered": true
+      }
+    },
+    "missing": {
+      "text": "注文 DB への書き込みが失敗した。古いログを削除して復旧した。",
+      "dropped": "cause",
+      "gold": {
+        "target": [["注文"]],
+        "cause": null,
+        "scope": null,
+        "value": null,
+        "unit": null,
+        "action": [["ログ"], ["削除", "消"]],
+        "recovered": true
+      }
+    }
+  }
+]
